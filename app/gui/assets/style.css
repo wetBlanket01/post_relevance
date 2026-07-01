@@ -47,14 +47,15 @@ body {
 }
 
 .card {
-    width: 670px;
-    min-height: 120px;
+    width: 100%;
+    max-width: 670px;
+    min-width: 280px;
     background-color: #2c2c2a;
     border-radius: 14px;
     padding: 14px 16px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 10px;
     border: 1.5px solid transparent;
     transition: border-color 0.2s ease;
@@ -64,9 +65,17 @@ body {
     border-color: #555555;
 }
 
+.card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+}
+
 .file-list {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     gap: 6px;
 }
 
@@ -122,12 +131,6 @@ body {
     stroke: currentColor;
 }
 
-.card-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
 .plus-btn {
     background: none;
     border: none;
@@ -145,12 +148,45 @@ body {
     transition: color 0.2s ease, background-color 0.2s ease;
 }
 
+.plus-btn-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.plus-btn.is-disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
 .plus-btn:hover {
     color: #ffffff;
     background-color: #3a3a3a;
 }
 
-.upload-btn {
+.tooltip {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    background: #1c1c1a;
+    color: #ddd;
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    z-index: 10;
+}
+
+.plus-btn-wrapper:hover .tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(10px);
+}
+
+
+.submit-btn {
     background-color: #556B2F;
     border: none;
     border-radius: 9px;
@@ -164,11 +200,11 @@ body {
     transition: background-color 0.2s ease;
 }
 
-.upload-btn:hover {
+.submit-btn:hover {
     background-color: #6B8E23;
 }
 
-.upload-btn svg {
+.submit-btn svg {
     width: 16px;
     height: 16px;
 }
