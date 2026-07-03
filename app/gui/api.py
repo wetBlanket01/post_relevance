@@ -9,3 +9,8 @@ class Api:
 
         for c in cookies:
             print(c.output())
+
+    def process_files(self, files):
+        print('processing files')
+        for f in files:
+            print(f)
