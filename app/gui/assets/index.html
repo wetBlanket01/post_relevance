@@ -8,65 +8,9 @@
 </head>
 <body>
 <div class="stage" id="stage">
-    <div class="wrapper" id="wrapper">
-        <div class="header-block" id="headerBlock">
-            <h1 class="title">Posts Relevance</h1>
 
-            <p class="description">
-                Загрузите файл со ссылками на группы или пользователей<br>
-                из X, Facebook или Telegram
-            </p>
-        </div>
-
-        <div class="progress-list" id="progressList"></div>
-
-        <div class="card" id="card">
-            <div class="file-list" id="fileList"></div>
-            <input type="file" id="fileInput" style="display:none" multiple accept=".txt">
-
-            <div class="card-bottom">
-                <div class="plus-btn-wrapper">
-                    <button class="plus-btn" id="uploadBtn">+</button>
-                    <div class="tooltip tooltip--bottom" id="limitTooltip">Максимум 3 файла</div>
-                </div>
-                <div class="action-btn-wrapper">
-                    <button class="action-btn is-disabled" id="actionBtn" aria-disabled="true">
-                        <svg class="icon-submit" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
-                             stroke="#ffffff">
-                            <path d="M18 12L12.3536 6.35355C12.1583 6.15829 11.8417 6.15829 11.6464 6.35355L6 12"
-                                  stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            </path>
-                            <path d="M12 6L12 19" stroke="#ffffff" stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round">
-                            </path>
-                        </svg>
-
-                        <svg class="icon-stop" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"
-                             stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="5" y="5" width="14" height="14" rx="2"/>
-                        </svg>
-                    </button>
-                    <div class="tooltip tooltip--bottom" id="actionTooltip">Сначала загрузите файлы</div>
-                </div>
-            </div>
-        </div>
-    </div>
 </div>
-<footer>
-    <div class="account-btn-wrapper">
-        <button class="account-btn" id="accountBtn">
-            <svg viewBox="-2.4 -2.4 28.80 28.80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="-2.4" y="-2.4" width="28.80" height="28.80" rx="14.4" fill="#c3c2b7" strokewidth="0"></rect>
 
-                <circle cx="12" cy="8" r="3.5" stroke="#1f1f1e" stroke-linecap="round"></circle>
-                <path d="M4.84913 16.9479C5.48883 14.6034 7.91473 13.5 10.345 13.5H13.655C16.0853 13.5 18.5112 14.6034 19.1509 16.9479C19.282 17.4287 19.3868 17.9489 19.4462 18.5015C19.5052 19.0507 19.0523 19.5 18.5 19.5H5.5C4.94772 19.5 4.49482 19.0507 4.55382 18.5015C4.6132 17.9489 4.71796 17.4287 4.84913 16.9479Z"
-                      stroke="#1f1f1e" stroke-linecap="round"></path>
-
-            </svg>
-        </button>
-        <div class="tooltip tooltip--top">Аккаунты</div>
-    </div>
-</footer>
 <div id="toast-container"></div>
 </body>
 <script src="script.js"></script>

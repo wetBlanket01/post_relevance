@@ -1,5 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Inter:wght@400;500&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black:wght@400;500&family=Inter:wght@400;500&display=swap');
+/*@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Inter:wght@400;500&display=swap');*/
+/*@import url('https://fonts.googleapis.com/css2?family=Archivo+Black:wght@400;500&family=Inter:wght@400;500&display=swap');*/
+
+@font-face {
+    font-family: 'Archivo Black';
+    src: url("fonts/archivo-black-v23-latin-regular.woff2") format("woff");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url("fonts/inter-v20-latin-regular.woff2") format("woff");
+    font-weight: 400;
+    font-style: normal;
+}
 
 *, *::before, *::after {
     box-sizing: border-box;
@@ -51,6 +65,12 @@ body {
     padding: 16px;
 }
 
+.screen {
+    width: 100%;
+    max-width: 560px;
+    position: relative;
+}
+
 .wrapper {
     display: flex;
     flex-direction: column;
@@ -61,15 +81,75 @@ body {
     transition: transform 0.4s ease;
 }
 
-.header-block {
+.page-header {
     display: flex;
     flex-direction: column;
     align-items: center;
+    text-align: center;
+
+}
+
+.page-header__title {
+    font-family: 'Archivo Black', serif;
+    color: var(--color-text-primary);
+    line-height: 1;
+    letter-spacing: .01em;
+    margin-bottom: 10px;
+}
+
+.page-header__description {
+    color: rgba(195, 194, 183, .65);
+    line-height: 1.5;
+}
+
+.page-header--hero {
     overflow: hidden;
     max-height: 260px;
-    gap: 22px;
     opacity: 1;
     transition: max-height 0.5s ease, opacity 0.3s ease;
+}
+
+.page-header--hero .page-header__title {
+    font-size: 55px;
+}
+
+.page-header--hero .page-header__description {
+    font-size: 15px;
+    width: 670px;
+}
+
+.page-header--hero.collapsed {
+    max-height: 0;
+    opacity: 0;
+    margin: 0;
+    pointer-events: none;
+}
+
+.page-header--accounts {
+    margin-top: 40px;
+    margin-bottom: 28px;
+}
+
+.page-header--accounts .page-header__title {
+    font-size: 34px;
+    letter-spacing: 0.01em;
+}
+
+.page-header--accounts .page-header__description {
+    font-size: 14px;
+}
+
+.page-header--add {
+    margin-top: 40px;
+    margin-bottom: 28px;
+}
+
+.page-header--add .page-header__title {
+    font-size: 28px;
+}
+
+.page-header--add .page-header__description {
+    font-size: 14px;
 }
 
 .action-btn .icon-stop {
@@ -96,17 +176,6 @@ body {
 .action-btn.is-disabled {
     opacity: 0.4;
     cursor: not-allowed;
-}
-
-.stage.submitted .wrapper {
-    transform: translateY(200px);
-}
-
-.header-block.collapsed {
-    max-height: 0;
-    opacity: 0;
-    margin: 0;
-    pointer-events: none;
 }
 
 .progress-list {
@@ -179,7 +248,6 @@ body {
     line-height: 0.85;
 }
 
-
 .description {
     font-family: 'Inter', serif;
     font-size: 15px;
@@ -188,6 +256,7 @@ body {
     letter-spacing: 0.01em;
     text-align: center;
     width: 670px;
+    line-height: 1.5;
 }
 
 .card {
@@ -241,15 +310,8 @@ body {
     border-radius: 8px;
     padding: 5px 10px;
     cursor: default;
-    transition: border-color 0.2s ease, opacity 0.5s ease, transform 0.5s ease;
+    transition: border-color 0.2s ease;
     position: relative;
-    opacity: 0;
-    transform: scale(0.9);
-}
-
-.file-tag.show {
-    opacity: 1;
-    transform: scale(1);
 }
 
 .file-tag:hover {
@@ -315,7 +377,6 @@ body {
 .plus-btn.is-disabled {
     opacity: 0.4;
     cursor: not-allowed;
-    pointer-events: none;
 }
 
 .plus-btn:hover {
@@ -431,10 +492,6 @@ body {
 }
 
 
-footer {
-    position: relative;
-}
-
 .account-btn-wrapper {
     position: fixed;
     bottom: 30px;
@@ -467,3 +524,238 @@ footer {
     transform: scale(1.08);
 }
 
+.back-btn {
+    position: absolute;
+    top: -8px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+
+}
+
+.back-btn:hover {
+    color: #fff;
+    background-color: var(--color-surface-alt);
+}
+
+.back-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.accounts-list {
+    width: 100%;
+    max-width: 670px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.account-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--color-surface);
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    padding: 12px 14px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+    cursor: pointer;
+}
+
+.account-row:hover {
+    border-color: var(--color-border-hover);
+}
+
+.platform-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.platform-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background-color: var(--color-surface);
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+    text-align: left;
+}
+
+.platform-card:hover {
+    border-color: var(--color-border-hover);
+    transform: translateY(-1px);
+}
+
+.platform-card:active {
+    transform: translateY(0);
+}
+
+.platform-text {
+    flex: 1;
+}
+
+.platform-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    margin-bottom: 2px;
+}
+
+.platform-sub {
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.platform-arrow {
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+}
+
+.platform-arrow svg {
+    width: 18px;
+    height: 18px;
+}
+
+.loading-note {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--color-text-muted);
+    display: none;
+}
+
+.loading-note.show {
+    display: block;
+}
+
+.platform-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.platform-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.platform-icon.x-icon {
+    background-color: #0f0f0f;
+}
+
+.platform-icon.telegram-icon {
+    background-color: #229ed9;
+}
+
+.x-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.platform-icon.facebook-icon {
+    background-color: #1877f2;
+}
+
+.account-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.account-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.account-platform {
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.status-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.status-badge.status-connected {
+    background-color: rgba(92, 184, 92, 0.12);
+    color: var(--color-success);
+}
+
+.status-badge.status-connected .status-dot {
+    background-color: var(--color-success);
+}
+
+.status-badge.status-warning {
+    background-color: rgba(224, 168, 0, 0.12);
+    color: var(--color-warning);
+}
+
+.status-badge.status-warning .status-dot {
+    background-color: var(--color-warning);
+}
+
+.status-badge.status-error {
+    background-color: rgba(217, 83, 79, 0.12);
+    color: var(--color-error);
+}
+
+.status-badge.status-error .status-dot {
+    background-color: var(--color-error);
+}
+
+.add-account-btn {
+    margin-top: 18px;
+    width: 100%;
+    max-width: 670px;
+    background: none;
+    border: 1.5px dashed var(--color-border);
+    border-radius: 12px;
+    padding: 12px;
+    color: var(--color-text-muted);
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.add-account-btn:hover {
+    border-color: #777777;
+    color: #ccc;
+}

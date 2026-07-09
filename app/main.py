@@ -11,7 +11,7 @@ INDEX_HTML = os.path.join(ASSETS_DIR, "index.html")
 def main():
     api = Api()
 
-    window = webview.create_window(
+    main_window = webview.create_window(
         title='Posts Relevance',
         url=INDEX_HTML,
         js_api=api,
@@ -20,7 +20,7 @@ def main():
         min_size=(860, 540)
     )
 
-    webview.start(debug=True)
+    webview.start(private_mode=True, debug=True)
 
 
 if __name__ == '__main__':
